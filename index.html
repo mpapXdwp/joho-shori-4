@@ -1,20 +1,594 @@
+```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>東福岡高校</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <h1>東福岡高校</h1>
-    <h2>文武両道と全国屈指の部活動について</h2>
-    <h3>全国の小中学生に充実した学習環境と全国屈指の部活動の魅力について伝える</h3>
-    <nav>
-      <a href="https://www.higashifukuoka.ed.jp/highschool/">ホームページ</a>
-      <a href="https://www.higashifukuoka.ed.jp/highschool/course/">コース紹介</a>
-     <a href="https://www.higashifukuoka.ed.jp/highschool/schoollife/club/">部活動</a>
-      <a href="https://www.higashifukuoka.ed.jp/highschool/schoollife/facilities.html">施設</a>
-      <a href="https://www.higashifukuoka.ed.jp/information/access.html">アクセス</a>
-      
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>東福岡高校の文武両道と全国屈指の部活動</title>
 
-   
+<style>
+:root {
+    --green: #123d2b;
+    --orange: #f28c28;
+    --white: #ffffff;
+    --light: #f3f6f3;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--light);
+    color: #222;
+    line-height: 1.8;
+}
+
+header {
+    background: var(--green);
+    color: white;
+    padding: 18px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+nav {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+.hero {
+    background: linear-gradient(120deg, #123d2b, #246447);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero h2 {
+    font-size: clamp(28px, 5vw, 48px);
+    margin: 0 0 15px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.hero span {
+    color: var(--orange);
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section {
+    padding: 55px 0;
+}
+
+.section-title {
+    color: var(--green);
+    border-left: 7px solid var(--orange);
+    padding-left: 15px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.club-card {
+    background: white;
+    border-top: 6px solid var(--orange);
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+.club-card h3 {
+    color: var(--green);
+    margin-top: 0;
+}
+
+.photo-button {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.photo-button:hover {
+    background: var(--orange);
+}
+
+.photo-area {
+    display: none;
+    margin-top: 18px;
+}
+
+.photo-area img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    background: #eee;
+    border-radius: 10px;
+}
+
+.caption {
+    font-size: 13px;
+    color: #555;
+    margin-top: 8px;
+}
+
+.flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    text-align: center;
+}
+
+.flow-item {
+    background: var(--green);
+    color: white;
+    padding: 20px 10px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.flow-item:nth-child(even) {
+    background: var(--orange);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 13px;
+    text-align: center;
+}
+
+th {
+    background: var(--green);
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f4f7f4;
+}
+
+.link-box a {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin: 5px;
+    font-weight: bold;
+}
+
+.link-box a:hover {
+    background: var(--green);
+}
+
+footer {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.small {
+    font-size: 13px;
+    color: #555;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 18px;
+    }
+
+    nav {
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>東福岡高校の文武両道</h1>
+    <nav>
+        <a href="#home">ホーム</a>
+        <a href="#school">学校紹介</a>
+        <a href="#bunbu">文武両道</a>
+        <a href="#club">部活動</a>
+        <a href="#chart">図表</a>
+        <a href="#source">出典・素材</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h2>努力が未来を変える。<br><span>東福岡高校の文武両道</span></h2>
+    <p>勉強も部活動も全力で取り組む、東福岡高校の魅力を紹介！</p>
+</div>
+
+<main class="container">
+
+<section id="school">
+    <h2 class="section-title">① 東福岡高校について</h2>
+
+    <div class="card">
+        <p>
+            東福岡高校は、福岡県福岡市にある学校です。
+            勉強だけでなく、部活動にも力を入れていることで知られています。
+            特にラグビーやサッカーなどの運動部は全国大会でも活躍しています。
+        </p>
+
+        <p>
+            学校生活では、学習と部活動の両方に取り組みながら、
+            仲間との協力や努力することの大切さを学ぶことができます。
+        </p>
+
+        <button class="photo-button" onclick="togglePhoto('schoolPhoto', this)">
+            校舎・グラウンドの写真を見る
+        </button>
+
+        <div class="photo-area" id="schoolPhoto">
+            <img
+            src="https://www.higashifukuoka.ed.jp/assets/images/highschool/schoollife/schoollife-facilities-img08.webp"
+            alt="東福岡高校のグラウンド">
+            <p class="caption">
+                東福岡高校のグラウンド。学校の施設の一つで、部活動などに使用されています。
+                出典：東福岡高校公式サイト「施設紹介」
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="bunbu">
+    <h2 class="section-title">② 文武両道とは？</h2>
+
+    <div class="card">
+        <p>
+            文武両道とは、勉強とスポーツなどの活動を両立させることです。
+            どちらか一方だけでなく、両方に一生懸命取り組むことが大切です。
+        </p>
+
+        <p>
+            勉強を通して考える力を身につけ、
+            部活動を通して協調性や責任感、最後まで努力する力を身につけることができます。
+            こうした経験は、将来にも役立つと考えます。
+        </p>
+    </div>
+
+    <h3>文武両道による成長のイメージ（図表1）</h3>
+
+    <div class="flow">
+        <div class="flow-item">勉強<br>考える力を身につける</div>
+        <div class="flow-item">部活動<br>協力する力を身につける</div>
+        <div class="flow-item">努力・継続<br>目標に向かって頑張る</div>
+        <div class="flow-item">人間的な成長<br>将来に生かす</div>
+    </div>
+
+    <p class="small">
+        ※勉強と部活動の経験が、さまざまな力につながることを表したイメージ図です。
+    </p>
+</section>
+
+<section id="club">
+    <h2 class="section-title">③ 全国屈指の部活動</h2>
+
+    <p>
+        東福岡高校には多くの部活動があります。
+        その中でも、特に全国的に知られているラグビー部とサッカー部を紹介します。
+    </p>
+
+    <div class="cards">
+
+        <div class="club-card">
+            <h3>🏉 ラグビー部</h3>
+            <p>
+                東福岡高校ラグビー部は、全国大会で優勝を目指して日々練習に取り組んでいます。
+                チームワークや仲間との信頼関係を大切にしている部活動です。
+            </p>
+
+            <p>
+                公式サイトでは、全国高校ラグビー大会準優勝などの実績も紹介されています。
+            </p>
+
+            <button class="photo-button" onclick="togglePhoto('rugbyPhoto', this)">
+                ラグビー部の写真を見る
+            </button>
+
+            <div class="photo-area" id="rugbyPhoto">
+                <img
+                src="https://www.higashifukuoka.ed.jp/higashifukuoka-info/wp-content/uploads/2026/05/IMG_6631.jpg"
+                alt="東福岡高校ラグビー部の集合写真">
+                <p class="caption">
+                    東福岡高校ラグビー部の選手たち。大会での活躍を伝える公式サイト掲載写真です。
+                    出典：東福岡高校公式サイト
+                </p>
+            </div>
+
+            <p class="small">
+                <a href="https://www.higashifukuoka.ed.jp/higashifukuoka-info/highschool/rugbyfootball" target="_blank">
+                    ラグビー部公式紹介ページ
+                </a>
+            </p>
+        </div>
+
+        <div class="club-card">
+            <h3>⚽ サッカー部</h3>
+            <p>
+                東福岡高校サッカー部は、全国大会での優勝経験がある強豪チームです。
+                高い目標を持ち、日々の練習を積み重ねています。
+            </p>
+
+            <p>
+                技術だけでなく、チームで協力する力や最後まで諦めない姿勢も大切にしています。
+            </p>
+
+            <button class="photo-button" onclick="togglePhoto('soccerPhoto', this)">
+                サッカー部の写真を見る
+            </button>
+
+            <div class="photo-area" id="soccerPhoto">
+                <img
+                src="https://www.higashifukuoka.ed.jp/higashifukuoka-info/wp-content/uploads/2025/12/unnamed-file.jpg"
+                alt="東福岡高校サッカー部の集合写真">
+                <p class="caption">
+                    東福岡高校サッカー部の選手たち。大会での優勝を喜ぶ様子です。
+                    出典：東福岡高校公式サイト
+                </p>
+            </div>
+
+            <p class="small">
+                <a href="https://www.higashifukuoka.ed.jp/higashifukuoka-info/highschool/soccer" target="_blank">
+                    サッカー部公式紹介ページ
+                </a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="chart">
+    <h2 class="section-title">④ 部活動の特徴を比較</h2>
+
+    <h3>ラグビー部とサッカー部の比較（図表2）</h3>
+
+    <table>
+        <tr>
+            <th>項目</th>
+            <th>ラグビー部</th>
+            <th>サッカー部</th>
+        </tr>
+
+        <tr>
+            <td>競技</td>
+            <td>ラグビー</td>
+            <td>サッカー</td>
+        </tr>
+
+        <tr>
+            <td>大切にしていること</td>
+            <td>チームワーク・信頼</td>
+            <td>協力・技術・努力</td>
+        </tr>
+
+        <tr>
+            <td>目標</td>
+            <td>全国大会優勝</td>
+            <td>全国大会優勝</td>
+        </tr>
+
+        <tr>
+            <td>共通点</td>
+            <td colspan="2">仲間と協力し、目標に向かって努力する</td>
+        </tr>
+    </table>
+
+    <p class="small">
+        ※各部活動の公式紹介ページを参考に、特徴をまとめた比較表です。
+    </p>
+</section>
+
+<section>
+    <h2 class="section-title">⑤ まとめ</h2>
+
+    <div class="card">
+        <p>
+            東福岡高校は、勉強と部活動の両方に力を入れている学校です。
+            ラグビー部やサッカー部などの全国レベルの部活動があり、
+            仲間と協力しながら高い目標に向かって努力しています。
+        </p>
+
+        <p>
+            文武両道を実現するためには、毎日の積み重ねが大切です。
+            勉強や部活動を通して身につけた力は、将来にもつながると思います。
+        </p>
+    </div>
+</section>
+
+<section id="source">
+    <h2 class="section-title">⑥ 出典・参考資料</h2>
+
+    <div class="card">
+        <h3>参考にしたサイト</h3>
+
+        <ol>
+            <li>
+                学校法人東福岡学園 東福岡高等学校
+                「東福岡高等学校公式サイト」
+                <br>
+                <a href="https://www.higashifukuoka.ed.jp/" target="_blank">
+                    https://www.higashifukuoka.ed.jp/
+                </a>
+            </li>
+
+            <li>
+                学校法人東福岡学園 東福岡高等学校
+                「ラグビーフットボール部」
+                <br>
+                <a href="https://www.higashifukuoka.ed.jp/higashifukuoka-info/highschool/rugbyfootball" target="_blank">
+                    公式ページを見る
+                </a>
+            </li>
+
+            <li>
+                学校法人東福岡学園 東福岡高等学校
+                「サッカー部」
+                <br>
+                <a href="https://www.higashifukuoka.ed.jp/higashifukuoka-info/highschool/soccer" target="_blank">
+                    公式ページを見る
+                </a>
+            </li>
+
+            <li>
+                学校法人東福岡学園 東福岡高等学校
+                「施設紹介」
+                <br>
+                <a href="https://www.higashifukuoka.ed.jp/highschool/schoollife/facilities.html" target="_blank">
+                    公式ページを見る
+                </a>
+            </li>
+        </ol>
+
+        <p>閲覧日：2026年12月23日</p>
+    </div>
+
+    <div class="card">
+        <h3>素材リスト</h3>
+
+        <table>
+            <tr>
+                <th>素材</th>
+                <th>出典・URL</th>
+                <th>利用条件</th>
+            </tr>
+
+            <tr>
+                <td>グラウンド写真</td>
+                <td>東福岡高校公式サイト「施設紹介」</td>
+                <td>公式サイト掲載画像。転載許可・利用条件の確認が必要。</td>
+            </tr>
+
+            <tr>
+                <td>ラグビー部写真</td>
+                <td>東福岡高校公式ラグビー部ページ</td>
+                <td>公式サイト掲載画像。転載許可・利用条件の確認が必要。</td>
+            </tr>
+
+            <tr>
+                <td>サッカー部写真</td>
+                <td>東福岡高校公式サッカー部ページ</td>
+                <td>公式サイト掲載画像。転載許可・利用条件の確認が必要。</td>
+            </tr>
+
+            <tr>
+                <td>図表1・図表2</td>
+                <td>自作</td>
+                <td>HTML・CSSで作成</td>
+            </tr>
+
+            <tr>
+                <td>HTML・CSS</td>
+                <td>ChatGPTを使用</td>
+                <td>コードの作成・デザイン構成の補助に使用</td>
+            </tr>
+        </table>
+
+        <p class="small">
+            ※写真をGitHub Pagesなどで公開する前に、学校側の画像利用条件を確認してください。
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">関連ページ</h2>
+
+    <div class="card link-box">
+        <a href="https://okamura26g702011.github.io/johosyori/" target="_blank">
+            過去課題資料
+        </a>
+
+        <a href="クラス全体ページのURLをここに入れる" target="_blank">
+            クラス全体ページ
+        </a>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>東福岡高校の文武両道と全国屈指の部活動</p>
+    <p>© 2026 東福岡高校紹介Webページ</p>
+</footer>
+
+<script>
+function togglePhoto(id, button) {
+    const photo = document.getElementById(id);
+
+    if (photo.style.display === "block") {
+        photo.style.display = "none";
+        button.textContent = button.textContent.replace("閉じる", "写真を見る");
+    } else {
+        photo.style.display = "block";
+        button.textContent = button.textContent.replace("写真を見る", "写真を閉じる");
+    }
+}
+</script>
+
+</body>
+</html>
+```
